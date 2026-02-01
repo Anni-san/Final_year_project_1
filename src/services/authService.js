@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:5001/api/auth"; // your backend base URL
+const API_URL = `${import.meta.env.VITE_API_URL}/api/auth`; // Backend base URL from env
 
 const AuthService = {
   // Login user
@@ -53,7 +53,7 @@ const AuthService = {
   isAuthenticated: () => {
     const token = localStorage.getItem("token");
     if (!token) return false;
-    
+
     try {
       const decoded = JSON.parse(atob(token.split(".")[1]));
       // Check if token is expired
@@ -73,7 +73,7 @@ const AuthService = {
   verifyToken: async () => {
     const token = localStorage.getItem("token");
     if (!token) throw new Error("No token found");
-    
+
     try {
       const response = await axios.get(`${API_URL}/profile`, {
         headers: { Authorization: `Bearer ${token}` }
