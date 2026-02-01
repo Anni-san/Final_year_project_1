@@ -3,11 +3,63 @@
 @tailwind utilities;
 
 @layer base {
-  html { height: 100%; }
-  body { height: 100%; margin: 0; overflow-x: hidden; }
-  #root { min-height: 100%; }
-  html { font-family: 'Inter', system-ui, sans-serif; }
-  body { @apply bg-gradient-to-br from-[#F7F4EA] via-[#F0FDF4] to-[#EAF8EA] text-emerald-950; }
+  html { 
+    height: 100%; 
+    font-size: 16px;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  body { 
+    margin: 0; 
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  #root { 
+    min-height: 100vh;
+  }
+  
+  /* Prevent text overflow on mobile */
+  * {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  /* Fix zoom issues */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  /* Ensure containers don't overflow */
+  .container, .max-w-7xl {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Fix grid layouts */
+  .grid {
+    gap: 1rem;
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #10b981;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #059669;
+  }
 }
 
 @layer components {

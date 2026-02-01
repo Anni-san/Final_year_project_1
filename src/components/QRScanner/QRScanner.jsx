@@ -1,35 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const QRScanner = ({ userRole, onScanResult }) => {
-  const [isScanning, setIsScanning] = useState(false)
   const [scanResult, setScanResult] = useState(null)
   const [error, setError] = useState(null)
-  const videoRef = useRef(null)
-  const canvasRef = useRef(null)
-
-  const startScanning = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: { facingMode: 'environment' } 
-      })
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream
-        setIsScanning(true)
-        setError(null)
-      }
-    } catch (err) {
-      setError('Camera access denied. Please allow camera permissions.')
-    }
-  }
-
-  const stopScanning = () => {
-    if (videoRef.current && videoRef.current.srcObject) {
-      const tracks = videoRef.current.srcObject.getTracks()
-      tracks.forEach(track => track.stop())
-    }
-    setIsScanning(false)
-  }
 
   const simulateScan = () => {
     // Simulate QR code scan with sample data
@@ -48,7 +22,7 @@ const QRScanner = ({ userRole, onScanResult }) => {
         { stage: 'Delivered', location: 'Retail Store', timestamp: '2025-01-22T14:00:00Z', handler: 'Retail Manager' }
       ]
     }
-    
+
     setScanResult(sampleData)
     onScanResult && onScanResult(sampleData)
   }
@@ -241,17 +215,6 @@ const QRScanner = ({ userRole, onScanResult }) => {
           >
             Scan Another
           </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => {
-              setScanResult(null)
-              stopScanning()
-            }}
-            className="px-4 py-2 border border-emerald-200 dark:border-gray-700 text-emerald-700 dark:text-emerald-300 text-sm font-medium rounded-lg hover:bg-emerald-50 dark:hover:bg-gray-700 transition-colors"
-          >
-            Close
-          </motion.button>
         </div>
       </motion.div>
     )
@@ -259,39 +222,17 @@ const QRScanner = ({ userRole, onScanResult }) => {
 
   return (
     <div className="space-y-6">
-      {/* Scanner Controls */}
       <div className="flex gap-4">
         <motion.button
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          onClick={startScanning}
-          disabled={isScanning}
-          className="px-6 py-3 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        >
-          {isScanning ? 'Scanning...' : 'Start Camera'}
-        </motion.button>
-        
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={stopScanning}
-          disabled={!isScanning}
-          className="px-6 py-3 border border-emerald-200 dark:border-gray-700 text-emerald-700 dark:text-emerald-300 font-medium rounded-lg hover:bg-emerald-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        >
-          Stop Camera
-        </motion.button>
-
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
           onClick={simulateScan}
-          className="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+          className="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors w-full"
         >
-          Simulate Scan
+          Simulate Scan (Demo)
         </motion.button>
       </div>
 
-      {/* Error Message */}
       {error && (
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -302,36 +243,6 @@ const QRScanner = ({ userRole, onScanResult }) => {
         </motion.div>
       )}
 
-      {/* Camera View */}
-      {isScanning && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="relative bg-black rounded-2xl overflow-hidden"
-        >
-          <video
-            ref={videoRef}
-            autoPlay
-            playsInline
-            className="w-full h-64 object-cover"
-          />
-          <canvas
-            ref={canvasRef}
-            className="absolute inset-0 w-full h-full"
-            style={{ display: 'none' }}
-          />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="border-2 border-emerald-400 rounded-lg w-48 h-48 relative">
-              <div className="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-emerald-400"></div>
-              <div className="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-emerald-400"></div>
-              <div className="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-emerald-400"></div>
-              <div className="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-emerald-400"></div>
-            </div>
-          </div>
-        </motion.div>
-      )}
-
-      {/* Scan Result */}
       <AnimatePresence>
         {renderScanResult()}
       </AnimatePresence>

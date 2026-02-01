@@ -4,7 +4,7 @@ import HotQuestions from './HotQuestions'
 import LivePriceTicker from './LivePriceTicker'
 import MarketChart from './MarketChart'
 import RecommendationCards from './RecommendationCards'
-import CameraDetector from './CameraDetector'
+{/* Camera section removed */ }
 
 const AISection = ({ user, crops = [], onRoleChange }) => {
   const role = user?.role || 'Farmer'
@@ -40,13 +40,7 @@ const AISection = ({ user, crops = [], onRoleChange }) => {
           <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur rounded-2xl border border-emerald-100 dark:border-gray-700 p-4">
             <MarketChart role={role} crops={crops} />
           </div>
-          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur rounded-2xl border border-emerald-100 dark:border-gray-700 p-4">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-lg font-semibold text-emerald-900 dark:text-emerald-100">Camera</h3>
-              <span className="text-xs text-emerald-700/70 dark:text-emerald-300/70">Realtime fruit detection</span>
-            </div>
-            <CameraDetector />
-          </div>
+
         </div>
         <div className="space-y-4">
           <LivePriceTicker crops={crops} />

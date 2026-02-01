@@ -51,12 +51,12 @@ const ChatModal = ({ entity, onClose }) => {
       // Responsive reply based on entity type and context
       let response = '';
       if (entity.status === 'Pending') {
-        response = entity.hasOwnProperty('uniqueId') 
-          ? 'I’ll check the location and get back to you shortly.' 
+        response = entity.hasOwnProperty('uniqueId')
+          ? 'I’ll check the location and get back to you shortly.'
           : 'I’ll follow up on your order and confirm soon.';
       } else if (entity.status === 'Order Received' || entity.status === 'Delivered') {
-        response = entity.hasOwnProperty('uniqueId') 
-          ? 'Current location updated. ETA: ' + (entity.eta || 'TBD') 
+        response = entity.hasOwnProperty('uniqueId')
+          ? 'Current location updated. ETA: ' + (entity.eta || 'TBD')
           : 'Thank you for the confirmation! Let me know if you need more.';
       } else {
         response = 'I’ll get in touch with the relevant team and update you.';
@@ -80,11 +80,11 @@ const ChatModal = ({ entity, onClose }) => {
           ))}
         </div>
         <div className="flex gap-2">
-          <input 
-            type="text" 
-            value={newMessage} 
-            onChange={(e) => setNewMessage(e.target.value)} 
-            placeholder="Type message..." 
+          <input
+            type="text"
+            value={newMessage}
+            onChange={(e) => setNewMessage(e.target.value)}
+            placeholder="Type message..."
             className="flex-1 p-2 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400"
           />
           <button onClick={sendMessage} className="px-4 py-2 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700">Send</button>
@@ -137,58 +137,93 @@ const dummyTransporters = [
 
 const COLORS = ['#10B981', '#34D399', '#6EE7B7', '#059669', '#065F46', '#047857', '#34D399', '#4ADE80', '#A7F3D0', '#6B7280'];
 
-const IndiaMap = () => (
-  <svg viewBox="0 0 800 900" className="w-full h-[550px] bg-[#F7F4EA] rounded-xl shadow-sm border border-emerald-100">
-    {/* --- India Outline --- */}
-    <path
-      d="M400 100 L420 150 L460 180 L480 220 L500 260 L520 310 L510 350 L480 370 L460 400 L440 450 L420 480 L400 500 L370 530 L340 560 L310 590 L280 620 L260 660 L240 700 L230 740 L250 780 L300 800 L360 820 L420 830 L470 820 L520 790 L560 760 L590 730 L610 700 L620 650 L610 600 L600 560 L580 530 L560 500 L530 470 L500 440 L470 420 L450 390 L430 350 L410 310 L390 260 L380 220 L370 180 L380 140 Z"
-      fill="#DCFCE7"
-      stroke="#047857"
-      strokeWidth="2"
-    />
+const IndiaMap = () => {
+  const distributionData = [
+    { state: 'Maharashtra', intensity: 85, crops: 'Tomatoes, Grapes, Onions', status: 'High' },
+    { state: 'Punjab', intensity: 92, crops: 'Wheat, Rice, Mustard', status: 'Optimal' },
+    { state: 'Gujarat', intensity: 78, crops: 'Cotton, Groundnut', status: 'High' },
+    { state: 'Uttar Pradesh', intensity: 88, crops: 'Sugarcane, Wheat', status: 'High' },
+    { state: 'Karnataka', intensity: 65, crops: 'Coffee, Maize', status: 'Moderate' },
+    { state: 'Tamil Nadu', intensity: 72, crops: 'Rice, Turmeric', status: 'Moderate' },
+    { state: 'Rajasthan', intensity: 45, crops: 'Mustard, Pulses', status: 'Low' },
+  ];
 
-    {/* --- State polygons (positioned relative to India shape) --- */}
-    <path d="M360 200 L380 190 L400 210 L390 230 L370 220 Z" fill="#10B981" stroke="#064E3B" strokeWidth="1.2" /> {/* Punjab */}
-    <path d="M390 230 L410 220 L430 240 L420 260 L400 250 Z" fill="#34D399" stroke="#064E3B" strokeWidth="1.2" /> {/* Haryana */}
-    <path d="M350 270 L380 260 L410 290 L390 320 L360 300 Z" fill="#6EE7B7" stroke="#064E3B" strokeWidth="1.2" /> {/* Rajasthan */}
-    <path d="M420 300 L460 310 L480 340 L460 360 L430 340 Z" fill="#059669" stroke="#064E3B" strokeWidth="1.2" /> {/* MP */}
-    <path d="M320 340 L360 330 L390 360 L370 390 L330 370 Z" fill="#047857" stroke="#064E3B" strokeWidth="1.2" /> {/* Gujarat */}
-    <path d="M380 400 L420 410 L440 440 L420 470 L380 450 Z" fill="#065F46" stroke="#064E3B" strokeWidth="1.2" /> {/* Maharashtra */}
-    <path d="M410 480 L450 490 L470 520 L450 550 L410 530 Z" fill="#34D399" stroke="#064E3B" strokeWidth="1.2" /> {/* Karnataka */}
-    <path d="M450 460 L490 470 L510 500 L490 530 L460 510 Z" fill="#4ADE80" stroke="#064E3B" strokeWidth="1.2" /> {/* Telangana */}
-    <path d="M440 550 L480 570 L500 600 L480 630 L440 610 Z" fill="#A7F3D0" stroke="#064E3B" strokeWidth="1.2" /> {/* Tamil Nadu */}
-    <path d="M480 280 L520 290 L540 320 L520 340 L490 320 Z" fill="#10B981" stroke="#064E3B" strokeWidth="1.2" /> {/* Bihar */}
-    <path d="M530 300 L570 320 L590 350 L570 370 L540 350 Z" fill="#34D399" stroke="#064E3B" strokeWidth="1.2" /> {/* West Bengal */}
+  return (
+    <div className="space-y-6">
+      <div className="relative p-6 bg-gradient-to-br from-emerald-50/50 to-white dark:from-emerald-900/10 dark:to-gray-800 rounded-2xl border border-emerald-100 dark:border-emerald-900/30">
+        <div className="flex items-center justify-between mb-6">
+          <h4 className="text-emerald-800 dark:text-emerald-200 font-bold flex items-center gap-2">
+            <span className="p-2 bg-emerald-100 dark:bg-emerald-900/50 rounded-lg">📍</span>
+            State-wise Distribution Intensity
+          </h4>
+          <span className="px-3 py-1 bg-emerald-50 dark:bg-gray-700 text-emerald-700 dark:text-emerald-300 text-xs font-semibold rounded-full border border-emerald-100 dark:border-gray-600">
+            Current Session: Oct 2025
+          </span>
+        </div>
 
-    {/* --- Labels --- */}
-    <text x="370" y="215" fontSize="10" fill="#064E3B">Punjab</text>
-    <text x="400" y="245" fontSize="10" fill="#064E3B">Haryana</text>
-    <text x="370" y="290" fontSize="10" fill="#064E3B">Rajasthan</text>
-    <text x="440" y="320" fontSize="10" fill="#064E3B">MP</text>
-    <text x="350" y="365" fontSize="10" fill="#064E3B">Gujarat</text>
-    <text x="410" y="440" fontSize="10" fill="#064E3B">Maharashtra</text>
-    <text x="440" y="520" fontSize="10" fill="#064E3B">Karnataka</text>
-    <text x="470" y="500" fontSize="10" fill="#064E3B">Telangana</text>
-    <text x="460" y="600" fontSize="10" fill="#064E3B">Tamil Nadu</text>
-    <text x="500" y="310" fontSize="10" fill="#064E3B">Bihar</text>
-    <text x="560" y="340" fontSize="10" fill="#064E3B">W. Bengal</text>
+        <div className="space-y-5">
+          {distributionData.map((item) => (
+            <motion.div
+              key={item.state}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="group"
+            >
+              <div className="flex justify-between items-end mb-2">
+                <div>
+                  <span className="text-sm font-bold text-gray-800 dark:text-gray-200 group-hover:text-emerald-600 transition-colors uppercase tracking-wider">{item.state}</span>
+                  <p className="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5">{item.crops}</p>
+                </div>
+                <div className="text-right">
+                  <span className="text-sm font-black text-emerald-700 dark:text-emerald-400">{item.intensity}%</span>
+                  <p className={`text-[10px] font-bold ${item.status === 'Optimal' ? 'text-blue-500' : 'text-emerald-500'}`}>{item.status}</p>
+                </div>
+              </div>
+              <div className="h-2.5 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden border border-gray-200 dark:border-gray-600">
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: `${item.intensity}%` }}
+                  transition={{ duration: 1, ease: "easeOut" }}
+                  className={`h-full rounded-full ${item.intensity > 80 ? 'bg-gradient-to-r from-emerald-400 to-emerald-600' :
+                      item.intensity > 60 ? 'bg-gradient-to-r from-blue-400 to-emerald-500' :
+                        'bg-gradient-to-r from-teal-400 to-blue-500'
+                    } shadow-sm shadow-emerald-200/50`}
+                />
+              </div>
+            </motion.div>
+          ))}
+        </div>
 
-    {/* --- Legend --- */}
-    <g className="text-emerald-700 text-xs">
-      <text x="60" y="830">Sales Intensity:</text>
-      <rect x="60" y="840" width="20" height="10" fill="#A7F3D0" />
-      <text x="85" y="849">Low</text>
-      <rect x="130" y="840" width="20" height="10" fill="#10B981" />
-      <text x="155" y="849">Medium</text>
-      <rect x="200" y="840" width="20" height="10" fill="#065F46" />
-      <text x="225" y="849">High</text>
-    </g>
+        <div className="mt-8 pt-6 border-t border-emerald-100 dark:border-gray-700">
+          <div className="grid grid-cols-3 gap-4 text-center">
+            <div className="p-3 bg-white dark:bg-gray-800 rounded-xl border border-emerald-100 dark:border-gray-700">
+              <p className="text-[10px] text-gray-500 uppercase font-bold tracking-tight mb-1">Total Coverage</p>
+              <p className="text-lg font-black text-emerald-600">14 States</p>
+            </div>
+            <div className="p-3 bg-white dark:bg-gray-800 rounded-xl border border-emerald-100 dark:border-gray-700">
+              <p className="text-[10px] text-gray-500 uppercase font-bold tracking-tight mb-1">Top Performer</p>
+              <p className="text-lg font-black text-emerald-600">Punjab</p>
+            </div>
+            <div className="p-3 bg-white dark:bg-gray-800 rounded-xl border border-emerald-100 dark:border-gray-700">
+              <p className="text-[10px] text-gray-500 uppercase font-bold tracking-tight mb-1">Growth Forecast</p>
+              <p className="text-lg font-black text-emerald-600">+12.4%</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-    <text x="260" y="870" className="text-sm text-emerald-700 dark:text-emerald-200">
-      Predicted Sales Distribution (Oct 2025)
-    </text>
-  </svg>
-);
+      <div className="p-4 bg-blue-50/50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-900/30 flex items-start gap-4">
+        <span className="text-xl">📊</span>
+        <div>
+          <h5 className="text-xs font-bold text-blue-900 dark:text-blue-300 uppercase tracking-widest mb-1">Market Insight</h5>
+          <p className="text-xs text-blue-800/80 dark:text-blue-400/80 leading-relaxed">
+            Distribution intensity is highest in North India due to the upcoming harvest season. Logistics capacity in Maharashtra is currently at 85%.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 
 const WholesalerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) => {
@@ -213,13 +248,13 @@ const WholesalerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) 
     return () => clearInterval(interval);
   }, []);
 
-  const filteredRetailers = useMemo(() => 
+  const filteredRetailers = useMemo(() =>
     retailers.filter(r => (filterState === 'All' || r.state === filterState) && (r.name.toLowerCase().includes(search.toLowerCase()) || r.location.toLowerCase().includes(search.toLowerCase())))
-  , [retailers, filterState, search]);
+    , [retailers, filterState, search]);
 
-  const filteredTransporters = useMemo(() => 
+  const filteredTransporters = useMemo(() =>
     transporters.filter(t => (t.name.toLowerCase().includes(search.toLowerCase()) || t.uniqueId.toLowerCase().includes(search.toLowerCase())))
-  , [transporters, search]);
+    , [transporters, search]);
 
   const handleMessage = (entity) => {
     setSelectedChat(entity);
@@ -534,7 +569,7 @@ const WholesalerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) 
               </motion.div>
             )}
 
-            <AISection user={{ ...user, role: 'Wholesaler' }} crops={crops} onRoleChange={() => {}} />
+            <AISection user={{ ...user, role: 'Wholesaler' }} crops={crops} onRoleChange={() => { }} />
           </div>
         </div>
       </div>

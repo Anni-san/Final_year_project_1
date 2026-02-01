@@ -1,27 +1,24 @@
-import express from "express";
-import cors from "cors";
-import dotenv from "dotenv";
-import { connectDB, sequelize } from "./config/db.js";
-import authRoutes from "./routes/auth.js";
-import { authMiddleware } from "./middleware/authMiddleware.js";
-import User from "./models/User.js";
+import express from 'express';
+import dotenv from 'dotenv';
+import cors from 'cors';
+import connectDB from './config/db.js';
+import authRoutes from './routes/auth.js';
 
 dotenv.config();
+
+connectDB();
+
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-// Connect DB
-connectDB();
-await sequelize.sync(); // Creates tables if not exist
+app.use('/api/auth', authRoutes);
 
-// Routes
-app.use("/api/auth", authRoutes);
-
-app.get("/api/protected", authMiddleware, (req, res) => {
-  res.json({ msg: "Welcome to the protected route!", user: req.user });
+app.get('/', (req, res) => {
+  res.send('API is running...');
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+
+app.listen(PORT, () => console.log(`Server started on port ${PORT}`));

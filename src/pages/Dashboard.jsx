@@ -162,52 +162,52 @@ const Dashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) => {
   const filteredCrops = useMemo(() => crops.filter(c => (filterType === 'All' || c.type === filterType) && (c.name.toLowerCase().includes(search.toLowerCase()) || c.description?.toLowerCase().includes(search.toLowerCase()))), [crops, filterType, search])
 
   return (
-    <div className="min-h-screen max-h-screen overflow-hidden bg-gradient-to-br from-[#F7F4EA] via-[#F0FDF4] to-[#EAF8EA] dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
-              <Navbar user={user} onLogout={onLogout} theme={theme} setTheme={setTheme} onUpdateUser={onUpdateUser} />
+    <div className="min-h-screen bg-gradient-to-br from-[#F7F4EA] via-[#F0FDF4] to-[#EAF8EA] dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 overflow-x-hidden">
+      <Navbar user={user} onLogout={onLogout} theme={theme} setTheme={setTheme} onUpdateUser={onUpdateUser} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex gap-6 h-[calc(100vh-4rem)]">
-        <motion.aside initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.4 }} className="hidden md:block w-64 bg-white/80 dark:bg-gray-800/80 backdrop-blur rounded-2xl border border-emerald-100 dark:border-gray-700 shadow-sm p-4 h-full sticky top-20 overflow-auto" >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-6 flex gap-4 lg:gap-6" style={{ minHeight: 'calc(100vh - 4rem)' }}>
+        <motion.aside initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.4 }} className="hidden lg:block w-64 xl:w-72 bg-white/80 dark:bg-gray-800/80 backdrop-blur rounded-2xl border border-emerald-100 dark:border-gray-700 shadow-sm p-3 lg:p-4 flex-shrink-0" style={{ height: 'calc(100vh - 8rem)', position: 'sticky', top: '5rem', overflowY: 'auto' }} >
           {/* sidebar content */}
           <nav className="space-y-2">
-            {['Dashboard','Add Crop','My Crops','Trace','Settings'].map(item => (
-              <button key={item} onClick={() => { 
-                setActiveNav(item); 
+            {['Dashboard', 'Add Crop', 'My Crops', 'Trace', 'Settings'].map(item => (
+              <button key={item} onClick={() => {
+                setActiveNav(item);
                 if (item === 'Add Crop') setShowCropForm(true);
                 if (item === 'Trace') window.location.href = '/trace';
-              }} className={`w-full text-left px-4 py-3 rounded-xl transition-all duration-200 ${activeNav===item ? 'bg-emerald-100 text-emerald-700 dark:bg-gray-700 dark:text-emerald-100' : 'hover:bg-emerald-50 dark:hover:bg-gray-700 text-gray-700 dark:text-emerald-100/80'}`}>{item}</button>
+              }} className={`w-full text-left px-4 py-3 rounded-xl transition-all duration-200 ${activeNav === item ? 'bg-emerald-100 text-emerald-700 dark:bg-gray-700 dark:text-emerald-100' : 'hover:bg-emerald-50 dark:hover:bg-gray-700 text-gray-700 dark:text-emerald-100/80'}`}>{item}</button>
             ))}
           </nav>
           <div className="mt-6 p-4 rounded-xl bg-gradient-to-r from-emerald-50 to-lime-50 dark:from-gray-800 dark:to-gray-700 border border-emerald-100 dark:border-gray-700">
             <p className="text-sm text-emerald-800 dark:text-emerald-200">Tip</p>
             <p className="text-xs text-emerald-700 mt-1 dark:text-emerald-300/80">Use filters to quickly find crops.</p>
           </div>
-          
+
           {/* Weather Widget */}
           <WeatherWidget />
         </motion.aside>
 
-        <div className="flex-1 h-full overflow-auto">
+        <div className="flex-1 min-w-0" style={{ overflowY: 'auto' }}>
           {/* Controls row */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6 px-0">
-            <div>
-              <h1 className="text-3xl font-extrabold bg-gradient-to-r from-emerald-700 to-lime-600 bg-clip-text text-transparent">Welcome to FarmX, {user?.name?.split(' ')[0] || 'Farmer'}</h1>
-              <p className="text-emerald-700/80 dark:text-emerald-200/80 mt-1">Manage, track and share your crop information.</p>
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 lg:gap-4 mb-4 lg:mb-6 px-0">
+            <div className="xl:col-span-1">
+              <h1 className="text-2xl lg:text-3xl font-extrabold bg-gradient-to-r from-emerald-700 to-lime-600 bg-clip-text text-transparent break-words">Welcome, {user?.name?.split(' ')[0] || 'Farmer'}</h1>
+              <p className="text-emerald-700/80 dark:text-emerald-200/80 mt-1 text-sm lg:text-base">Manage, track and share your crop information.</p>
             </div>
-            <div className="flex items-stretch justify-end gap-3">
-              <select value={filterType} onChange={(e)=>setFilterType(e.target.value)} className="input-field bg-white/90 dark:bg-gray-800 dark:text-emerald-100 border-emerald-200 dark:border-gray-700 focus:ring-emerald-400 h-11 rounded-xl">
-                {['All','Fruits','Vegetables','Grains'].map(opt=> (<option key={opt} value={opt}>{opt}</option>))}
+            <div className="flex flex-col sm:flex-row lg:flex-row items-stretch justify-end gap-2 lg:gap-3 xl:gap-4">
+              <select value={filterType} onChange={(e) => setFilterType(e.target.value)} className="input-field bg-white/90 dark:bg-gray-800 dark:text-emerald-100 border-emerald-200 dark:border-gray-700 focus:ring-emerald-400 h-10 lg:h-11 rounded-xl text-sm lg:text-base min-w-[120px] flex-shrink-0">
+                {['All', 'Fruits', 'Vegetables', 'Grains'].map(opt => (<option key={opt} value={opt}>{opt}</option>))}
               </select>
-              <div className="relative flex-1 max-w-sm">
-                <input type="text" placeholder="Search crop..." value={search} onChange={(e)=>setSearch(e.target.value)} className="input-field pl-10 bg-white/90 dark:bg-gray-800 dark:text-emerald-100 border-emerald-200 dark:border-gray-700 focus:ring-emerald-400 h-11 rounded-xl" />
-                <svg className="w-5 h-5 text-emerald-500 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z" /></svg>
+              <div className="relative flex-1 lg:max-w-sm min-w-[150px]">
+                <input type="text" placeholder="Search crop..." value={search} onChange={(e) => setSearch(e.target.value)} className="input-field pl-10 bg-white/90 dark:bg-gray-800 dark:text-emerald-100 border-emerald-200 dark:border-gray-700 focus:ring-emerald-400 h-10 lg:h-11 rounded-xl text-sm lg:text-base w-full" />
+                <svg className="w-4 h-4 lg:w-5 lg:h-5 text-emerald-500 absolute left-3 top-3 lg:top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z" /></svg>
               </div>
-              <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => { setEditingCrop(null); setShowCropForm(true) }} className="inline-flex items-center justify-center whitespace-nowrap h-11 px-4 md:px-5 rounded-xl shadow-sm bg-gradient-to-r from-emerald-600 to-lime-600 hover:from-emerald-700 hover:to-lime-700 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 transition-colors" aria-label="Add Crop">+ Add Crop</motion.button>
+              <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => { setEditingCrop(null); setShowCropForm(true) }} className="inline-flex items-center justify-center whitespace-nowrap h-10 lg:h-11 px-3 lg:px-5 rounded-xl shadow-sm bg-gradient-to-r from-emerald-600 to-lime-600 hover:from-emerald-700 hover:to-lime-700 text-white text-xs lg:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 transition-colors flex-shrink-0" aria-label="Add Crop">+ Add Crop</motion.button>
             </div>
           </div>
 
           {/* Grid with consistent side padding */}
-          <div className="px-0 sm:px-1 md:px-2 lg:px-0">
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pb-6">
+          <div className="px-0">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 lg:gap-4 xl:gap-6 pb-4 lg:pb-6">
               <AnimatePresence>
                 {filteredCrops.map((crop, index) => (
                   <motion.div key={crop.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} transition={{ duration: 0.25, delay: index * 0.03 }}>
@@ -219,7 +219,7 @@ const Dashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) => {
           </div>
 
           {/* AI Section */}
-          <AISection user={{ ...user, role: user?.role || 'Farmer' }} crops={crops} onRoleChange={() => {}} />
+          <AISection user={{ ...user, role: user?.role || 'Farmer' }} crops={crops} onRoleChange={() => { }} />
         </div>
       </div>
 

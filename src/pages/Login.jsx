@@ -84,13 +84,10 @@ const Login = ({ onLogin }) => {
       setServerError('');
       
       try {
-        const response = await AuthService.login(formData.email, formData.password);
+        const response = await AuthService.login(formData.email, formData.password, formData.role);
         
-        // Update the user data with role from form if needed
-        const userData = {
-          ...response.user,
-          role: formData.role // Use the role selected in the form
-        };
+        // Use the user data from response (backend validates role)
+        const userData = response.user;
         
         // Call the onLogin prop to update app state
         onLogin(userData);
@@ -113,16 +110,17 @@ const Login = ({ onLogin }) => {
     <div
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      style={{
-        position: 'relative',
-        minHeight: '100vh',
-        background: 'linear-gradient(135deg, #e4f3e7 0%, #a8d5a3 100%)',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 32,
-        overflow: 'hidden',
-      }}
+       style={{
+         position: 'relative',
+         minHeight: '100vh',
+         background: 'linear-gradient(135deg, #e4f3e7 0%, #a8d5a3 100%)',
+         display: 'flex',
+         justifyContent: 'center',
+         alignItems: 'center',
+         padding: '1rem',
+         overflow: 'hidden',
+         minWidth: '320px',
+       }}
     >
       <motion.div
         style={{
@@ -141,10 +139,11 @@ const Login = ({ onLogin }) => {
         onSubmit={handleSubmit}
         style={{
           backgroundColor: 'white',
-          borderRadius: 24,
-          padding: 40,
+          borderRadius: 16,
+          padding: '1.5rem',
           width: '100%',
           maxWidth: 400,
+          minWidth: 280,
           boxShadow: '0 12px 48px rgba(0, 0, 0, 0.1)',
           position: 'relative',
           zIndex: 10,
@@ -159,10 +158,11 @@ const Login = ({ onLogin }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
             style={{
-              fontSize: '2.5rem',
+              fontSize: 'clamp(1.5rem, 4vw, 2.5rem)',
               fontWeight: '800',
               color: '#1B5E20',
               marginBottom: 12,
+              textAlign: 'center',
             }}
           >
             Welcome Back
@@ -171,7 +171,7 @@ const Login = ({ onLogin }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            style={{ color: '#2E7D32', fontSize: '1rem' }}
+            style={{ color: '#2E7D32', fontSize: '0.875rem', textAlign: 'center' }}
           >
             Sign in to your Crop Management account
           </motion.p>

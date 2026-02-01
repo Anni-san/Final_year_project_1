@@ -151,20 +151,7 @@ const AIAnalyzerModal = ({ isOpen, onClose }) => {
     }
   }
 
-  const captureImage = () => {
-    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      navigator.mediaDevices.getUserMedia({ video: true })
-        .then((stream) => {
-          alert('Camera access granted! In production, this would capture and process the image.')
-          stream.getTracks().forEach(track => track.stop())
-        })
-        .catch(() => {
-          alert('Camera not available. Please use the gallery option.')
-        })
-    } else {
-      alert('Camera functionality not supported.')
-    }
-  }
+
 
   const startAnalysis = () => {
     if (!uploadedImage || !selectedFruitNorway || !selectedCondition) {
@@ -310,17 +297,15 @@ const AIAnalyzerModal = ({ isOpen, onClose }) => {
               {[1, 2, 3, 4].map(step => (
                 <div
                   key={step}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    step === currentStep
-                      ? 'bg-gradient-to-r from-emerald-500 to-lime-500 text-white shadow-md'
-                      : step < currentStep
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${step === currentStep
+                    ? 'bg-gradient-to-r from-emerald-500 to-lime-500 text-white shadow-md'
+                    : step < currentStep
                       ? 'bg-green-100 text-green-700'
                       : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
-                  }`}
+                    }`}
                 >
-                  <span className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                    step === currentStep ? 'bg-white text-emerald-600' : 'bg-white text-gray-700'
-                  }`}>{step}</span>
+                  <span className={`w-6 h-6 rounded-full flex items-center justify-center ${step === currentStep ? 'bg-white text-emerald-600' : 'bg-white text-gray-700'
+                    }`}>{step}</span>
                   {['Select Fruit', 'Upload Image', 'AI Analysis', 'Results'][step - 1]}
                 </div>
               ))}
@@ -337,11 +322,10 @@ const AIAnalyzerModal = ({ isOpen, onClose }) => {
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={() => selectFruit(key)}
-                      className={`p-4 rounded-xl border cursor-pointer transition-all ${
-                        selectedFruitNorway === key
-                          ? 'border-emerald-500 bg-gradient-to-br from-emerald-50 to-lime-50 dark:from-gray-700 dark:to-gray-600'
-                          : 'border-emerald-100 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50'
-                      }`}
+                      className={`p-4 rounded-xl border cursor-pointer transition-all ${selectedFruitNorway === key
+                        ? 'border-emerald-500 bg-gradient-to-br from-emerald-50 to-lime-50 dark:from-gray-700 dark:to-gray-600'
+                        : 'border-emerald-100 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50'
+                        }`}
                     >
                       <span className="text-3xl block mb-2">{fruit.icon}</span>
                       <h4 className="text-emerald-900 dark:text-emerald-100 font-semibold">{fruit.name}</h4>
@@ -365,11 +349,10 @@ const AIAnalyzerModal = ({ isOpen, onClose }) => {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => selectCondition(condition)}
-                        className={`p-4 rounded-xl border cursor-pointer transition-all ${
-                          selectedCondition === condition
-                            ? `border-${condition === 'fresh' ? 'green' : condition === 'aging' ? 'orange' : condition === 'stale' ? 'yellow' : 'pink'}-500 bg-gradient-to-br from-${condition === 'fresh' ? 'green' : condition === 'aging' ? 'orange' : condition === 'stale' ? 'yellow' : 'pink'}-50 to-${condition === 'fresh' ? 'green' : condition === 'aging' ? 'orange' : condition === 'stale' ? 'yellow' : 'pink'}-100 dark:from-gray-700 dark:to-gray-600`
-                            : 'border-emerald-100 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50'
-                        }`}
+                        className={`p-4 rounded-xl border cursor-pointer transition-all ${selectedCondition === condition
+                          ? `border-${condition === 'fresh' ? 'green' : condition === 'aging' ? 'orange' : condition === 'stale' ? 'yellow' : 'pink'}-500 bg-gradient-to-br from-${condition === 'fresh' ? 'green' : condition === 'aging' ? 'orange' : condition === 'stale' ? 'yellow' : 'pink'}-50 to-${condition === 'fresh' ? 'green' : condition === 'aging' ? 'orange' : condition === 'stale' ? 'yellow' : 'pink'}-100 dark:from-gray-700 dark:to-gray-600`
+                          : 'border-emerald-100 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50'
+                          }`}
                       >
                         <span className="text-3xl block mb-2">{icon}</span>
                         <h4 className="text-emerald-900 dark:text-emerald-100 font-semibold">{title}</h4>
@@ -414,14 +397,6 @@ const AIAnalyzerModal = ({ isOpen, onClose }) => {
                       className="px-6 py-3 rounded-full text-white font-semibold bg-gradient-to-r from-emerald-500 to-lime-500"
                     >
                       📷 Select Image
-                    </motion.button>
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={captureImage}
-                      className="px-6 py-3 rounded-full text-white font-semibold bg-gradient-to-r from-blue-500 to-blue-400"
-                    >
-                      📸 Take Photo
                     </motion.button>
                   </div>
                   {uploadedImage && (
@@ -617,22 +592,21 @@ const ConsumerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) =>
     <div className="min-h-screen max-h-screen overflow-hidden bg-gradient-to-br from-[#F7F4EA] via-[#F0FDF4] to-[#EAF8EA] dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
       <AIAnalyzerModal isOpen={isAIAnalyzerOpen} onClose={() => setIsAIAnalyzerOpen(false)} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex gap-6 h-[calc(100vh-4rem)]">
-        <motion.aside 
-          initial={{ x: -20, opacity: 0 }} 
-          animate={{ x: 0, opacity: 1 }} 
-          transition={{ duration: 0.4 }} 
+        <motion.aside
+          initial={{ x: -20, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.4 }}
           className="hidden md:block w-64 bg-white/80 dark:bg-gray-800/80 backdrop-blur rounded-2xl border border-emerald-100 dark:border-gray-700 shadow-sm p-4 h-full sticky top-20 overflow-auto"
         >
           <nav className="space-y-2">
             {['products', 'seasonal', 'nutrition', 'recipes'].map(tab => (
-              <button 
-                key={tab} 
-                onClick={() => setActiveTab(tab)} 
-                className={`w-full text-left px-4 py-3 rounded-xl transition-all duration-200 ${
-                  activeTab === tab 
-                    ? 'bg-emerald-100 text-emerald-700 dark:bg-gray-700 dark:text-emerald-100' 
-                    : 'hover:bg-emerald-50 dark:hover:bg-gray-700 text-gray-700 dark:text-emerald-100/80'
-                }`}
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`w-full text-left px-4 py-3 rounded-xl transition-all duration-200 ${activeTab === tab
+                  ? 'bg-emerald-100 text-emerald-700 dark:bg-gray-700 dark:text-emerald-100'
+                  : 'hover:bg-emerald-50 dark:hover:bg-gray-700 text-gray-700 dark:text-emerald-100/80'
+                  }`}
               >
                 {tab.charAt(0).toUpperCase() + tab.slice(1)}
               </button>
@@ -641,16 +615,15 @@ const ConsumerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) =>
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setIsAIAnalyzerOpen(!isAIAnalyzerOpen)}
-              className={`w-full text-left px-4 py-3 rounded-xl transition-all duration-200 ${
-                isAIAnalyzerOpen
-                  ? 'bg-emerald-100 text-emerald-700 dark:bg-gray-700 dark:text-emerald-100'
-                  : 'hover:bg-emerald-50 dark:hover:bg-gray-700 text-gray-700 dark:text-emerald-100/80'
-              }`}
+              className={`w-full text-left px-4 py-3 rounded-xl transition-all duration-200 ${isAIAnalyzerOpen
+                ? 'bg-emerald-100 text-emerald-700 dark:bg-gray-700 dark:text-emerald-100'
+                : 'hover:bg-emerald-50 dark:hover:bg-gray-700 text-gray-700 dark:text-emerald-100/80'
+                }`}
             >
               🤖 AI Fruit Analyzer
             </motion.button>
           </nav>
-          
+
           <div className="mt-6 p-4 rounded-xl bg-gradient-to-r from-emerald-50 to-lime-50 dark:from-gray-800 dark:to-gray-700 border border-emerald-100 dark:border-gray-700">
             <p className="text-sm text-emerald-800 dark:text-emerald-200">Consumer Tip</p>
             <p className="text-xs text-emerald-700 mt-1 dark:text-emerald-300/80">Use the AI Fruit Analyzer to check the quality of your produce!</p>
@@ -658,7 +631,7 @@ const ConsumerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) =>
         </motion.aside>
 
         <div className="flex-1 h-full overflow-auto">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             className="mb-6 flex justify-between items-center"
@@ -681,7 +654,7 @@ const ConsumerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) =>
             </motion.button>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
@@ -716,8 +689,8 @@ const ConsumerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) =>
                     whileHover={{ scale: 1.02 }}
                     className="bg-white/80 dark:bg-gray-800/80 backdrop-blur rounded-2xl border border-emerald-100 dark:border-gray-700 p-6 shadow-lg"
                   >
-                    <img 
-                      src={product.image} 
+                    <img
+                      src={product.image}
                       alt={product.name}
                       className="w-full h-48 object-cover rounded-xl mb-4"
                     />
@@ -727,28 +700,28 @@ const ConsumerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) =>
                     <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mb-3">
                       {product.price}
                     </p>
-                    
+
                     <div className="space-y-3">
                       <div>
                         <p className="text-sm text-emerald-700/70 dark:text-emerald-300/70">Origin:</p>
                         <p className="text-sm text-emerald-900 dark:text-emerald-100">{product.origin}</p>
                       </div>
-                      
+
                       <div>
                         <p className="text-sm text-emerald-700/70 dark:text-emerald-300/70">Season:</p>
                         <p className="text-sm text-emerald-900 dark:text-emerald-100">{product.seasonalAvailability}</p>
                       </div>
-                      
+
                       <div>
                         <p className="text-sm text-emerald-700/70 dark:text-emerald-300/70">Storage:</p>
                         <p className="text-sm text-emerald-900 dark:text-emerald-100">{product.storageTips}</p>
                       </div>
-                      
+
                       <div>
                         <p className="text-sm text-emerald-700/70 dark:text-emerald-300/70">Cooking Methods:</p>
                         <div className="flex flex-wrap gap-1 mt-1">
                           {product.cookingMethods.map((method, index) => (
-                            <span 
+                            <span
                               key={index}
                               className="px-2 py-1 bg-emerald-100 dark:bg-gray-700 text-emerald-700 dark:text-emerald-300 text-xs rounded-full"
                             >
@@ -789,7 +762,7 @@ const ConsumerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) =>
                       <p className="text-sm text-emerald-700/70 dark:text-emerald-300/70 mb-2">Available Products:</p>
                       <div className="flex flex-wrap gap-2">
                         {season.products.map((product, idx) => (
-                          <span 
+                          <span
                             key={idx}
                             className="px-3 py-1 bg-emerald-100 dark:bg-gray-700 text-emerald-700 dark:text-emerald-300 text-sm rounded-full"
                           >
@@ -817,8 +790,8 @@ const ConsumerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) =>
                     className="bg-white/80 dark:bg-gray-800/80 backdrop-blur rounded-2xl border border-emerald-100 dark:border-gray-700 p-6 shadow-lg"
                   >
                     <div className="flex items-center gap-4 mb-4">
-                      <img 
-                        src={product.image} 
+                      <img
+                        src={product.image}
                         alt={product.name}
                         className="w-16 h-16 object-cover rounded-lg"
                       />
@@ -831,7 +804,7 @@ const ConsumerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) =>
                         </p>
                       </div>
                     </div>
-                    
+
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                       {Object.entries(product.nutrition).map(([key, value]) => (
                         <div key={key} className="text-center">

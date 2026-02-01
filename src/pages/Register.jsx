@@ -16,7 +16,7 @@ const Register = ({ onRegister }) => {
   const [isLoading, setIsLoading] = useState(false)
   const [serverError, setServerError] = useState('')
 
-  const roles = ['Farmer', 'Retailer', 'Wholesaler', 'Consumer']
+  const roles = ['Farmer', 'Retailer', 'Wholesaler', 'Consumer', 'Admin']
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -37,31 +37,31 @@ const Register = ({ onRegister }) => {
 
   const validateForm = () => {
     const newErrors = {}
-    
+
     if (!formData.name.trim()) {
       newErrors.name = 'Name is required'
     } else if (formData.name.trim().length < 2) {
       newErrors.name = 'Name must be at least 2 characters'
     }
-    
+
     if (!formData.mobile) {
       newErrors.mobile = 'Mobile number is required'
     } else if (!/^\d{10}$/.test(formData.mobile)) {
       newErrors.mobile = 'Mobile number must be 10 digits'
     }
-    
+
     if (!formData.email) {
       newErrors.email = 'Email is required'
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
       newErrors.email = 'Email is invalid'
     }
-    
+
     if (!formData.password) {
       newErrors.password = 'Password is required'
     } else if (formData.password.length < 6) {
       newErrors.password = 'Password must be at least 6 characters'
     }
-    
+
     if (!formData.confirmPassword) {
       newErrors.confirmPassword = 'Please confirm your password'
     } else if (formData.password !== formData.confirmPassword) {
@@ -74,21 +74,22 @@ const Register = ({ onRegister }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    
+
     if (validateForm()) {
       setIsLoading(true)
       setServerError('')
-      
+
       try {
         const response = await AuthService.register(
           formData.name,      // username
           formData.email,
           formData.password,
-          formData.role
+          formData.role,
+          formData.mobile      // mobile number
         )
-        
+
         onRegister(response.user)
-        
+
       } catch (error) {
         console.error('Registration error:', error)
         setServerError(error.message || 'Registration failed. Please try again.')
@@ -99,12 +100,12 @@ const Register = ({ onRegister }) => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-green-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-green-100 py-8 px-4 sm:px-6 lg:px-8">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="max-w-md w-full space-y-8"
+        className="max-w-md w-full space-y-6 sm:space-y-8"
       >
         <div className="text-center">
           <motion.h2
@@ -277,13 +278,13 @@ const Register = ({ onRegister }) => {
               <label className="block text-sm font-medium text-gray-700 mb-3">
                 Select Role
               </label>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                 {roles.map((role) => (
                   <motion.label
                     key={role}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:border-primary-300 transition-colors duration-200"
+                    className="flex items-center p-2 sm:p-3 border border-gray-300 rounded-lg cursor-pointer hover:border-primary-300 transition-colors duration-200"
                   >
                     <input
                       type="radio"

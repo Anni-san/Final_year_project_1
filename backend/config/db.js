@@ -1,24 +1,13 @@
-import { Sequelize } from "sequelize";
-import dotenv from "dotenv";
-dotenv.config();
-
-const sequelize = new Sequelize(
-  process.env.DB_NAME,
-  process.env.DB_USER,
-  process.env.DB_PASSWORD,
-  {
-    host: process.env.DB_HOST,
-    dialect: "mysql",
-  }
-);
+import mongoose from 'mongoose';
 
 const connectDB = async () => {
   try {
-    await sequelize.authenticate();
-    console.log(" MySQL Connected Successfully!");
+    const conn = await mongoose.connect(process.env.MONGODB_URI);
+    console.log(`MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
-    console.error("Database connection error:", error);
+    console.error(`Error: ${error.message}`);
+    process.exit(1);
   }
 };
 
-export { sequelize, connectDB };
+export default connectDB;
